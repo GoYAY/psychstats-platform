@@ -14,7 +14,7 @@
     "course"
   ],
   "legacy_candidate_limit": 8,
-  "optimized_v2_candidate_limit_per_lane": 24,
+  "after_optimization_candidate_limit_per_lane": 24,
   "confirmed_passage_share_is_a_lower_bound": true,
   "requirements": [
     {
@@ -371,7 +371,7 @@
         }
       }
     },
-    "optimized_v2": {
+    "after_optimization": {
       "candidate_pool_supported": 18,
       "candidate_top8_supported": 12,
       "question_supported": 15,
