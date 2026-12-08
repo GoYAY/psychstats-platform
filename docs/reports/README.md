@@ -1,6 +1,6 @@
 # 心理统计学术语图鉴产品设计与迭代报告
 
-[阅读完整 PDF](psychstats-product-design-and-iteration.pdf) · [下载 Word](psychstats-product-design-and-iteration.docx)
+[阅读完整 PDF](psychstats-product-design-and-iteration.pdf) · [下载 Word](psychstats-product-design-and-iteration.docx) · [在线作品介绍](https://goyay.github.io/psychstats-platform/)
 
 ## 产品设计与迭代总览
 

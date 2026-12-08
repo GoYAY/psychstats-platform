@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="心理统计学术语图鉴产品作品集。展示正式站学习路径、教材 RAG、文献生成、个人知识库和真实内测。">
+<title>心理统计学术语图鉴 · 产品作品集</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg:#f6f7fb;--paper:#fff;--ink:#1c2334;--muted:#516079;--line:#dce3ee;
+  --blue:#263ea1;--deep:#1d307f;--light:#edf1ff;--night:#141e37;--teal:#086d60;
+  --ok:#e4f2ed;--max:1140px;
+  --sans:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans)}
+h1,h2,h3,h4,h5,p,ol,ul,dl,dd,figure{margin:0}
+h1,h2,h3,h4,h5{line-height:1.22}
+a{color:var(--deep);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+button,select{font:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #6e83dd;outline-offset:3px}
+.wrap{width:min(calc(100% - 52px),var(--max));margin-inline:auto}
+.skip{position:absolute;z-index:11;left:15px;top:-100px;background:white;padding:8px 14px}
+.skip:focus{top:8px}
+.top{position:sticky;top:0;z-index:8;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:820;color:var(--ink);text-decoration:none;min-height:44px;white-space:nowrap;font-size:.91rem}
+.mark{height:30px;width:30px;display:inline-grid;place-items:center;border-radius:8px;color:#fff;background:var(--blue);font:800 .94rem/1 var(--sans)}
+.top nav{display:flex;gap:clamp(10px,2vw,26px)}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.84rem;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.top nav a:hover{text-decoration:underline;color:var(--deep)}
+.hero{background:var(--night);color:white;padding:clamp(38px,6.8vw,95px) 0 34px;background-image:radial-gradient(ellipse at 72% 0,#273b74 0,transparent 50%)}
+.hero-layout{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(24px,6vw,80px);align-items:center}
+.eyebrow{display:block;color:var(--blue);font-size:.8rem;font-weight:800;letter-spacing:.075em}
+.hero .eyebrow{color:#bbcaff}
+.hero h1{font-size:clamp(41px,5.5vw,77px);line-height:1.12;letter-spacing:-.055em;margin:12px 0 16px;font-weight:840}
+.hero h1 span{display:block;color:#c8d4ff}
+.hero .lede{max-width:39ch;color:#e0e6f5;font-size:clamp(1rem,1.45vw,1.2rem)}
+.hero .audience{color:#b9c7e1;font-size:.85rem;margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}
+.button{padding:8px 13px;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:8px;border:1px solid var(--line);color:var(--deep);background:var(--paper);font-weight:750;font-size:.85rem}
+.button:hover{border-color:var(--blue);text-decoration:underline}
+.button.primary{color:#fff;background:var(--blue);border-color:var(--blue)}
+.hero .button.primary{color:var(--night);background:#c8d4ff;border-color:#c8d4ff}
+.hero .button.secondary{color:#f1f4fd;background:transparent;border-color:#7b8cae}
+.hero-card{background:#fdfdff;color:var(--ink);border-radius:16px;border:1px solid #51669c;padding:16px clamp(12px,2vw,25px);box-shadow:0 18px 60px #080c2440}
+.hero-card h2{font-size:clamp(1.22rem,2.4vw,1.6rem);margin-bottom:12px;letter-spacing:-.025em}
+.hero-card figcaption{font-size:.85rem;color:var(--muted);padding-top:10px}
+.histograms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.histogram{background:#f1f4ff;border:1px solid #e0e6fa;border-radius:9px;padding:8px}
+.histogram h3{font-size:.86rem;color:var(--deep);margin-bottom:4px}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:3px;height:108px;position:relative;background:repeating-linear-gradient(to top,transparent 0,transparent 22px,#e0e6fa 22px,#e0e6fa 23px);padding-inline:5px;border-bottom:1px solid #b8c5e8}
+.bars::before{content:"";position:absolute;left:50%;inset-block:0;border-left:1px dashed #5c74c8}
+.bars i{display:block;max-width:22px;width:100%;justify-self:center;height:calc(var(--n)*15px);background:#5872cf;border-radius:3px 3px 0 0}
+.histogram:nth-child(2) .bars i{background:#178477}
+.scale{display:flex;justify-content:space-between;gap:2px;font-variant-numeric:tabular-nums;font-size:.67rem;color:var(--muted);padding-inline:4px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;border-top:1px solid #405075;padding-top:17px;font-size:.85rem;color:#d0daee}
+.hero-facts b{font-size:1.05rem;color:white;margin-right:4px}
+.section{padding:clamp(42px,6vw,79px) 0;border-bottom:1px solid var(--line)}
+.section:nth-of-type(even){background:#fcfdff}
+.section-head{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:23px;margin:8px 0 25px}
+.section-head h2{font-size:clamp(29px,3.7vw,49px);font-weight:840;letter-spacing:-.048em;text-wrap:balance}
+.section-head p{font-size:.94rem;color:var(--muted);max-width:52ch}
+.module{margin-top:25px}
+.module + .module{border-top:1px solid var(--line);padding-top:26px;margin-top:31px}
+.module-title{font-size:clamp(1.2rem,2vw,1.65rem);margin:0 0 11px;font-weight:820}
+.quick-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quick-links a{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;display:inline-flex;align-items:center;min-height:44px;font-size:.87rem;font-weight:750;text-decoration:none}
+.quick-links a:hover{background:var(--light);text-decoration:underline}
+.workflow{border:1px solid var(--line);border-radius:15px;overflow:clip;background:#fafbfe}
+.flow-grid{padding:11px;display:grid;grid-template-columns:repeat(var(--total),minmax(0,1fr));gap:9px;align-items:stretch}
+.flow-stage{grid-column:span var(--span);display:grid;grid-template-rows:auto 1fr;gap:7px;min-width:0}
+.flow-stage > h4{padding:9px 6px;border-radius:7px;background:#e7edfd;color:var(--deep);text-align:center;font-weight:820;font-size:.91rem}
+.flow-stage:nth-child(even)>h4{background:#e6f1ee;color:#14584d}
+.flow-lanes{display:grid;grid-template-columns:repeat(var(--span),minmax(0,1fr));gap:6px;min-width:0}
+.flow-lane{min-width:0;border:1px solid #e4e9f3;border-radius:8px;padding:8px;background:var(--paper)}
+.flow-lane h5{color:#38476a;font-weight:820;font-size:.84rem;text-align:center;padding:2px 0 10px}
+.flow-steps{padding:0;list-style:none;display:grid;gap:9px;justify-items:center;position:relative}
+.flow-node,.branch-node{color:#263958;background:#f3f6fc;border:1px solid #dce5f5;border-radius:6px;text-align:center;line-height:1.25;font-size:.78rem;font-weight:670;min-height:30px;display:grid;place-items:center;padding:4px 3px;min-width:0;overflow-wrap:anywhere}
+.flow-node{width:min(100%,162px);position:relative}
+.flow-node.finish{background:#e5edff;border-color:#c5d4fb;color:#203785;font-weight:800}
+.flow-steps > li + li::before{content:"";position:absolute;top:-10px;left:50%;width:1px;height:9px;background:#9eafd2}
+.flow-branch{width:100%;position:relative;text-align:center;display:grid;gap:6px;justify-items:center}
+.branch-kind{background:#eaf1ff;color:#264178;border-radius:4px;font-size:.68rem;line-height:1.2;padding:2px 5px;position:relative;top:-1px}
+.branch-arms{position:relative;list-style:none;display:grid;grid-template-columns:repeat(var(--arms),minmax(0,1fr));gap:3px;width:100%;padding:5px 0}
+.branch-node{position:relative;font-size:.73rem}
+.branch-arms::before,.branch-arms::after{content:"";position:absolute;inset-inline:calc(50% / var(--arms));border-top:1px solid #9eafd2;top:0}
+.branch-arms::after{top:auto;bottom:0}
+.branch-node::before,.branch-node::after{content:"";position:absolute;left:50%;width:1px;height:5px;background:#9eafd2;top:-6px}
+.branch-node::after{top:auto;bottom:-6px}
+.flow-branch.no-merge .branch-arms::after,.flow-branch.no-merge .branch-node::after{display:none}
+.flow-note{font-size:.84rem;color:var(--muted);border-top:1px solid #e2e7f2;background:var(--paper);padding:9px 13px}
+.feature-visual{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(14px,3vw,36px);padding:19px 0 3px}
+.feature-visual h4{font-size:clamp(1.05rem,1.65vw,1.33rem);margin-bottom:6px}
+.feature-visual p{font-size:.89rem;color:var(--muted)}
+.feature-visual .quick-links{margin-top:8px}
+.demo{min-width:0;padding:clamp(13px,2vw,20px);border-radius:13px;border:1px solid #d6e0f4;background:linear-gradient(150deg,#fff,#f3f6fe);box-shadow:0 8px 18px #283a6010}
+.demo h5{font-size:.95rem;margin:0 0 9px}
+.control{display:inline-flex;align-items:center;min-height:42px;border:1px solid #cdd8ef;border-radius:7px;padding:5px 9px;background:white;color:var(--deep);font-size:.8rem;font-weight:740}
+.control[aria-pressed="true"],.control:hover{background:#dfe8ff;border-color:#8aa0e5}
+.demo label{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:750}
+.demo select{max-width:100%;border:1px solid #bac8e5;border-radius:8px;padding:8px;background:#fff;color:var(--ink)}
+.demo-preview{background:white;border:1px solid #e0e7f3;padding:9px 12px;border-radius:8px;margin-top:11px}
+.demo-preview b{color:var(--deep);font-size:.87rem}
+.demo-preview p{color:var(--ink);margin-top:4px}
+.formula-body{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 1px 12px;font:750 1.16rem/1.4 Georgia,serif}
+.divide{display:inline-grid;text-align:center}
+.divide button{border:0;font:inherit;color:#19366d;background:transparent;padding:3px 7px}
+.divide button:first-child{border-bottom:1px solid #53698d}
+.divide button[aria-pressed="true"],.divide button.is-preview{background:#dbe6ff;color:#172f7b}
+.control.is-preview{background:#dfe8ff;border-color:#8aa0e5}
+.detail-panel{font-size:.85rem;color:#233c6e;padding:8px 11px;border-radius:8px;background:#e7efff;margin-top:8px;min-height:55px;display:flex;align-items:center}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.output-list{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.output-list button{display:grid;text-align:left;gap:2px;min-height:54px}
+.output-list b{font-variant-numeric:tabular-nums;font-size:1.1rem}
+.output-list span{font-size:.69rem}
+.trail{display:flex;flex-wrap:wrap;gap:4px 8px;list-style:none;padding:0;color:var(--muted);font-size:.77rem;margin-bottom:10px}
+.trail li + li::before{content:"›";padding-right:7px;color:var(--blue)}
+.network{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.network .control{display:grid;align-content:center;justify-items:center;text-align:center;min-height:48px}
+.network .origin,.network .center{grid-column:1/-1;justify-self:center;min-width:55%}
+.network .origin,.network .center{position:relative}
+.network .origin::after,.network .center::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:8px;background:#9eafd2}
+.disclosure{margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:0 12px}
+.disclosure summary{min-height:44px;padding:8px 1px;color:var(--deep);font-weight:760;font-size:.88rem}
+.disclosure p,.disclosure dd{color:var(--muted);font-size:.89rem}
+.disclosure dl{padding:0 0 12px;display:grid;gap:9px}
+.disclosure dt{font-weight:780;margin:2px 0}
+.table-wrap{overflow-x:auto;padding-bottom:10px}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:7px 6px;border-bottom:1px solid #e4e8f1;font-size:.84rem;vertical-align:top}
+thead th{color:var(--deep);font-weight:800}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px}
+.card h4{margin-bottom:6px;font-size:1.01rem}
+.card p{font-size:.87rem;color:var(--muted)}
+.card strong{color:var(--ink)}
+.band{padding:12px 14px;border-radius:8px;background:#e8eefc;margin-top:12px;color:#2d4274;font-size:.89rem}
+.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.proofs div{border:1px solid #d5dff4;background:#fff;border-radius:9px;padding:10px 12px}
+.proofs dt{color:var(--muted);font-size:.8rem}
+.proofs dd{color:var(--blue);font-size:clamp(1.02rem,2.5vw,1.5rem);font-weight:820;font-variant-numeric:tabular-nums;white-space:nowrap}
+.footer{padding:21px 0 34px;background:#edf1f9}
+.footer h2{font-size:1rem}
+.footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;column-gap:15px}
+.footer li a{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem}
+@media(max-width:820px){
+ .wrap{width:calc(100% - 32px)}
+ .top nav{gap:9px}
+ .top nav a{font-size:.8rem}
+ .hero-layout{gap:20px}
+ .flow-lane{padding:6px 4px}
+ .flow-node,.branch-node{font-size:.73rem}
+}
+@media(max-width:620px){
+ html{scroll-padding-top:103px}
+ .top .wrap{display:block;height:auto;padding:3px 0}
+ .brand{min-height:38px}
+ .top nav{gap:7px 12px;flex-wrap:wrap}
+ .top nav a{min-height:42px}
+ .hero-layout,.section-head,.feature-visual,.grid3{grid-template-columns:1fr}
+ .hero{padding-top:40px}
+ .hero h1{margin-block:10px}
+ .hero-card{margin-top:5px}
+ .section-head{gap:7px;margin-bottom:16px}
+ .flow-grid{grid-template-columns:minmax(0,1fr)}
+ .flow-stage{grid-column:auto}
+ .flow-stage[style="--span:3"] .flow-lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flow-stage[style="--span:3"] .flow-lane:last-child{grid-column:1/-1}
+ .flow-stage[style="--span:3"] .flow-lane:last-child .flow-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .flow-stage[style="--span:3"] .flow-lane:last-child .flow-steps li::before{display:none}
+ .flow-node{width:100%}
+ .flow-lane{padding:8px 5px}
+ .table-wrap{overflow:visible}
+ .topic-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .topic-table,.topic-table tbody,.topic-table th,.topic-table td{display:block}
+ .topic-table tbody tr{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px solid var(--line)}
+ .topic-table td,.topic-table th{border:0;padding:2px 3px}
+ .topic-table td:nth-child(n+3){grid-column:1/-1}
+ .proofs{grid-template-columns:1fr}
+}
+@media print{
+ .top{position:static}
+ .skip,.actions,.quick-links{display:none}
+ .flow-grid,.demo,.card{break-inside:avoid}
+ *{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap">
+    <a href="#main" class="brand"><span class="mark" aria-hidden="true">Σ</span>心理统计学术语图鉴</a>
+    <nav aria-label="作品集导航">
+      <a href="#learn">公开学习</a><a href="#editorial">教材 RAG</a><a href="#generate">自定义读本</a><a href="#library">知识库</a><a href="#value">使用与付费</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="product-title">
+    <div class="wrap">
+      <div class="hero-layout">
+        <div>
+          <p class="eyebrow">产品经理作品集</p>
+          <h1 id="product-title">心理统计学<span>术语图鉴</span></h1>
+          <p class="lede">从读懂一个陌生术语开始，走到判断方法、解读结果，再把学到的知识留给下一次研究。</p>
+          <p class="audience">面向心理学学生、研究生与科研人员</p>
+          <div class="actions"><a class="button primary" href="#learn">查看学习流程 <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://cdst.site/psy-stats/" target="_blank" rel="noopener">体验正式站 ↗</a></div>
+        </div>
+        <figure class="hero-card">
+          <h2>同样的均分，不同的分布</h2>
+          <div class="histograms" role="img" aria-label="教学数据示例。两个班均分皆为 80 分，甲班成绩集中在 75 到 85 分，乙班成绩分布在 60 到 100 分。">
+            <div class="histogram" aria-hidden="true">
+              <h3>甲班 · 均分 80</h3>
+              <div class="bars" style="grid-template-columns:repeat(9,1fr)"><i style="--n:2;grid-column:4"></i><i style="--n:6;grid-column:5"></i><i style="--n:2;grid-column:6"></i></div>
+              <div class="scale"><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div>
+            </div>
+            <div class="histogram" aria-hidden="true">
+              <h3>乙班 · 均分 80</h3>
+              <div class="bars" style="grid-template-columns:repeat(9,1fr)"><i style="--n:2;grid-column:1"></i><i style="--n:2;grid-column:3"></i><i style="--n:2;grid-column:5"></i><i style="--n:2;grid-column:7"></i><i style="--n:2;grid-column:9"></i></div>
+              <div class="scale"><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div>
+            </div>
+          </div>
+          <figcaption>甲班集中于 75–85 分，乙班分散在 60–100 分。教学数据取自产品术语示例。</figcaption>
+        </figure>
+      </div>
+      <div class="hero-facts">
+        <span><b>179</b> 个公开词条</span><span><b>10</b> 个学习主题</span><span>文献读本与个人知识库已进入测试站</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="learn" aria-labelledby="learn-title">
+    <div class="wrap">
+      <p class="eyebrow">正式站 · 公开学习</p>
+      <header class="section-head">
+        <h2 id="learn-title">把术语放回研究问题里</h2>
+        <p>这项产品源于学习 CDST 时遇到的问题。反复问答可以查到定义，研究者仍需要判断术语的前置知识、适用条件和它在整套方法里的位置。</p>
+      </header>
+      <nav class="quick-links" aria-label="公开学习功能"><a href="#find">找词与路径</a><a href="#understand">理解术语</a><a href="#tools">数据、符号与解读</a><a href="#practice">练习反馈</a></nav>
+      <article class="module" id="find">
+        <h3 class="module-title">先找到自己要学的内容</h3>
+        <div class="workflow"><div class="flow-grid" style="--total:4"><div class="flow-stage" style="--span:3"><h4>选择学习入口</h4><div class="flow-lanes"><div class="flow-lane"><h5>按主题浏览</h5><ol class="flow-steps"><li class="flow-node">选择主题</li><li class="flow-branch"><span class="branch-kind">按需选</span><ul class="branch-arms" style="--arms:3"><li class="branch-node">难度</li><li class="branch-node">类型</li><li class="branch-node">R 实操</li></ul></li><li class="flow-node finish">预览词条</li></ol></div><div class="flow-lane"><h5>按目标学习</h5><ol class="flow-steps"><li class="flow-node">共同基础</li><li class="flow-node">选择目标</li><li class="flow-node">展开学路</li><li class="flow-node finish">定位方法</li></ol></div><div class="flow-lane"><h5>按词搜索</h5><ol class="flow-steps"><li class="flow-node">输入关键词</li><li class="flow-node">名称优先</li><li class="flow-node">匹配正文</li><li class="flow-node finish">定位结果</li></ol></div></div></div><div class="flow-stage" style="--span:1"><h4>进入词条</h4><div class="flow-lanes"><div class="flow-lane"><h5>确认阅读对象</h5><ol class="flow-steps"><li class="flow-node">主题归属</li><li class="flow-node">中英文名</li><li class="flow-node">现实问题</li><li class="flow-node finish">开始阅读</li></ol></div></div></div></div><p class="flow-note">三种入口汇入同一个术语页。主题给出学科位置，学习路径给出先后关系，搜索把已知问题直接带到内容。</p></div>
+        <figure class="feature-visual">
+          <figcaption>
+            <h4>主题负责分类，学习路径负责排序</h4>
+            <p>主页按基础到高级组织十个主题，主题内可按难度、类型和 R 实操筛选。学习导图从共同基础出发，按组间差异、相关预测等六个研究目标展开方法与诊断。搜索可查全站、当前主题或术语正文。</p>
+            <div class="quick-links"><a href="https://cdst.site/psy-stats/paths.html" target="_blank" rel="noopener">打开学习导图 ↗</a></div>
+          </figcaption>
+          <div class="demo" aria-label="主题选择演示">
+            <label for="topic-choice">浏览主题 <select id="topic-choice"><option value="0">心理统计基础</option><option value="1">效应量与假设检验</option><option value="2" selected>差异检验与方差分析</option><option value="3">回归</option><option value="4">数据准备</option><option value="5">分类与聚类</option><option value="6">因素分析</option><option value="7">结构方程</option><option value="8">中介与调节</option><option value="9">多层与纵向模型</option></select></label>
+            <div class="demo-preview" aria-live="polite">
+              <b id="topic-count">差异检验与方差分析 · 25 个术语</b>
+              <p id="topic-task">根据设计、组数和结果尺度选比较方法</p>
+              <p id="topic-examples">t 检验 · 一元方差分析 · 计划对比</p>
+            </div>
+          </div>
+        </figure>
+        <details class="disclosure">
+          <summary>查看十个主题的划分、数量和代表术语</summary>
+          <div class="table-wrap"><table class="topic-table">
+            <thead><tr><th>主题</th><th>词条数</th><th>学习任务</th><th>代表术语</th></tr></thead>
+            <tbody><tr><th scope="row"><a href="https://cdst.site/psy-stats/index.html?topic=foundations" target="_blank" rel="noopener">心理统计基础</a></th><td>30</td><td>数据、样本与分布</td><td>变量与测量尺度 · 描述统计 · 集中趋势</td></tr><tr><th scope="row"><a href="https://cdst.site/psy-stats/index.html?topic=hypothesis-testing" target="_blank" rel="noopener">效应量与假设检验</a></th><td>13</td><td>估计精度、差异大小与检验力</td><td>置信区间 · p 值 · 效应量</td></tr><tr><th scope="row"><a href="https://cdst.site/psy-stats/index.html?topic=group-comparisons" target="_blank" rel="noopener">差异检验与方差分析</a></th><td>25</td><td>根据设计、组数和结果尺度选比较方法</td><td>t 检验 · 一元方差分析 · 计划对比</td></tr><tr><th scope="row"><a href="https://cdst.site/psy-stats/index.html?topic=regression" target="_blank" rel="noopener">回归</a></th><td>25</td><td>描述关系、预测结果、解释系数与残差</td><td>线性回归 · 残差 · Logistic 回归</td></tr><tr><th scope="row"><a href="https://cdst.site/psy-stats/index.html?topic=data-preparation" target="_blank" rel="noopener">数据准备</a></th><td>17</td><td>把原始记录整理成可分析数据</td><td>反向计分 · 缺失数据 · 异常值</td></tr><tr><th scope="row"><a href="https://cdst.site/psy-stats/index.html?topic=classification-clustering" target="_blank" rel="noopener">分类与聚类</a></th><td>7</td><td>区分已知类别或探索样本结构</td><td>判别分析 · 欧氏距离 · K 均值聚类</td></tr><tr><th scope="row"><a href="https://cdst.site/psy-stats/index.html?topic=factor-analysis" target="_blank" rel="noopener">因素分析</a></th><td>26</td><td>认识量表结构、测量误差与潜在维度</td><td>多分相关 · 探索性因素分析 · 验证性因素分析</td></tr><tr><th scope="row"><a href="https://cdst.site/psy-stats/index.html?topic=structural-equation-modeling" target="_blank" rel="noopener">结构方程</a></th><td>8</td><td>理解测量模型与变量之间的结构关系</td><td>潜变量 · 路径系数 · 测量模型</td></tr><tr><th scope="row"><a href="https://cdst.site/psy-stats/index.html?topic=mediation-moderation" target="_blank" rel="noopener">中介与调节</a></th><td>14</td><td>解释作用过程、边界条件和条件效应</td><td>中介变量 · 间接效应 · 简单斜率检验</td></tr><tr><th scope="row"><a href="https://cdst.site/psy-stats/index.html?topic=multilevel-longitudinal" target="_blank" rel="noopener">多层与纵向模型</a></th><td>14</td><td>处理层级、重复测量和发展变化</td><td>嵌套数据 · 随机效应 · 时间编码</td></tr></tbody>
+          </table></div>
+        </details>
+      </article>
+
+      <article class="module" id="understand">
+        <h3 class="module-title">从认识术语到能判断是否适用</h3>
+        <div class="workflow"><div class="flow-grid" style="--total:4"><div class="flow-stage" style="--span:2"><h4>从问题到理解</h4><div class="flow-lanes"><div class="flow-lane"><h5>建立概念</h5><ol class="flow-steps"><li class="flow-node">现实问题</li><li class="flow-node">操作定义</li><li class="flow-node">通俗例子</li><li class="flow-node finish">图解直觉</li></ol></div><div class="flow-lane"><h5>判断适用</h5><ol class="flow-steps"><li class="flow-node">研究设计</li><li class="flow-node">适用条件</li><li class="flow-branch"><span class="branch-kind">按需选</span><ul class="branch-arms" style="--arms:2"><li class="branch-node">正文词链</li><li class="branch-node">知识关系</li></ul></li><li class="flow-node">辨析方法</li><li class="flow-node finish">判断边界</li></ol></div></div></div><div class="flow-stage" style="--span:2"><h4>从理解到会用</h4><div class="flow-lanes"><div class="flow-lane"><h5>读式与实操</h5><ol class="flow-steps"><li class="flow-node">辨认符号</li><li class="flow-node">联动释义</li><li class="flow-node">读运算式</li><li class="flow-node">运行示例</li><li class="flow-node finish">解释输出</li></ol></div><div class="flow-lane"><h5>检验与续读</h5><ol class="flow-steps"><li class="flow-node">独立判断</li><li class="flow-node">查看解析</li><li class="flow-branch no-merge"><span class="branch-kind">按需选</span><ul class="branch-arms" style="--arms:2"><li class="branch-node">回看出处</li><li class="branch-node">续读术语</li></ul></li></ol></div></div></div></div><p class="flow-note">遇到理解障碍时再补前置或比较相似概念；包含公式与实操的词条可以继续进入例题和分析。</p></div>
+        <figure class="feature-visual">
+          <figcaption>
+            <h4>公式中的符号和释义一起亮起</h4>
+            <p>一元方差分析先解释组间差异和组内波动，再引出 F 比值。悬停、聚焦或点选符号时，读者能同时定位公式位置与释义；固定多个符号还能对照读分子和分母。</p>
+            <div class="quick-links"><a href="https://cdst.site/psy-stats/terms/anova.html" target="_blank" rel="noopener">打开一元方差分析 ↗</a></div>
+          </figcaption>
+          <div class="demo" id="formula-demo" aria-label="公式与释义联动演示">
+            <h5>一元方差分析 · 点选均方</h5>
+            <div class="formula-body" aria-label="F 等于组间均方除以组内均方">
+              <span>F =</span><span class="divide">
+                <button type="button" data-symbol="between" aria-pressed="false" aria-label="公式中的组间均方">MS<sub>between</sub></button>
+                <button type="button" data-symbol="within" aria-pressed="true" aria-label="公式中的组内均方">MS<sub>within</sub></button>
+              </span>
+            </div>
+            <div class="choices">
+              <button type="button" class="control" data-symbol="between" aria-pressed="false">组间均方</button>
+              <button type="button" class="control" data-symbol="within" aria-pressed="true">组内均方</button>
+            </div>
+            <div class="detail-panel" id="formula-detail" aria-live="polite">组内均方：分母，概括各组内部观测值的波动。</div>
+          </div>
+        </figure>
+        <details class="disclosure">
+          <summary>看懂术语页的链接、侧栏和返回路线</summary>
+          <dl>
+            <div><dt>正文标色词</dt><dd>标准词名和较完整词组优先，英文缩写按完整词匹配。有公开词条或解释小节才链接。例如「均方」打开独立条目，「均值」跳到集中趋势与离散程度的对应小节。</dd></div>
+            <div><dt>右侧知识关系</dt><dd>按先知道、组成部分、容易混淆、用于何处和接下来组织。有对应内容的组才出现。看一元方差分析时，可补 p 值和效应量，也可对照 Welch 方差分析。</dd></div>
+            <div><dt>面包屑、顺序按钮与收藏</dt><dd>面包屑可返回类别或总索引，左右按钮按主题编排顺序续读，收藏把跨主题复习列表存在浏览器。三种入口分别保留位置、顺序和个人复习记录。</dd></div>
+            <div><dt>图解、公式与实操</dt><dd>按条目需要配置。图解先讲模式，公式说明各部分含义和条件；含 R 实操的条目提供可运行示例、可替换列名的模板及输出说明。</dd></div>
+          </dl>
+        </details>
+      </article>
+
+      <article class="module" id="tools">
+        <h3 class="module-title">拿到数据，读懂输出和结论</h3>
+        <div class="workflow"><div class="flow-grid" style="--total:3"><div class="flow-stage" style="--span:2"><h4>按需准备</h4><div class="flow-lanes"><div class="flow-lane"><h5>示例数据</h5><ol class="flow-steps"><li class="flow-node">选择场景</li><li class="flow-node">查看方法</li><li class="flow-node">下载 CSV</li><li class="flow-node finish">运行示例</li></ol></div><div class="flow-lane"><h5>符号速查</h5><ol class="flow-steps"><li class="flow-node">查符号名</li><li class="flow-node">对照语境</li><li class="flow-node">辨别同名</li><li class="flow-node finish">回到词条</li></ol></div></div></div><div class="flow-stage" style="--span:1"><h4>读懂结果</h4><div class="flow-lanes"><div class="flow-lane"><h5>分析示例</h5><ol class="flow-steps"><li class="flow-node">确认设计</li><li class="flow-node">对照字段</li><li class="flow-node">点选数值</li><li class="flow-node">复核诊断</li><li class="flow-node finish">解释报告</li></ol></div></div></div></div><p class="flow-note">数据用于动手复现，符号用于补查，案例也可以直接阅读。两类工具可以独立使用，并在解读时按需汇合。</p></div>
+        <figure class="feature-visual">
+          <figcaption>
+            <h4>从一个输出值进入解释</h4>
+            <p>「怎么看数据」保留 R 输出的行列位置。点选数值后就能读它在这个示例里回答什么，再进入诊断、图表和写作。总体 F 与组对比较分别对应不同的研究问题。</p>
+            <div class="quick-links"><a href="https://cdst.site/psy-stats/analyses/anova.html" target="_blank" rel="noopener">打开完整 R 分析 ↗</a></div>
+          </figcaption>
+          <div class="demo" data-choice-group="anova" aria-label="R 输出与解释演示">
+            <h5>三种学习安排的成绩是否不同</h5>
+            <div class="output-list">
+              <button type="button" class="control" aria-pressed="true" data-explain="总体 F 比较组间均值差异与组内变异。接着看 Tukey 成对比较，才知道差别主要在哪些组。"><span>总体 F</span><b>13.87</b></button>
+              <button type="button" class="control" aria-pressed="false" data-explain="在三组总体均值相等且模型条件成立时，得到当前或更极端统计量的概率小于 0.001。"><span>总体 p</span><b>&lt; 0.001</b></button>
+              <button type="button" class="control" aria-pressed="false" data-explain="η² 是这个教学样本中组别解释的增益变异比例，和组对比较的均值差与区间一起读。"><span>η²</span><b>0.135</b></button>
+            </div>
+            <div class="detail-panel" aria-live="polite">总体 F 比较组间均值差异与组内变异。接着看 Tukey 成对比较，才知道差别主要在哪些组。</div>
+          </div>
+        </figure>
+        <details class="disclosure">
+          <summary>顶部七项导航怎样分工</summary>
+          <dl>
+            <div><dt><a href="https://cdst.site/psy-stats/" target="_blank" rel="noopener">术语</a></dt><dd>查定义、条件、关联和用法。支持主题筛选和收藏。</dd></div>
+            <div><dt><a href="https://cdst.site/psy-stats/paths.html" target="_blank" rel="noopener">学习路径</a></dt><dd>从共同基础进入六个研究方向，按先修、选择方法和模型检查推进。</dd></div>
+            <div><dt><a href="https://cdst.site/psy-stats/practice.html" target="_blank" rel="noopener">练习</a></dt><dd>用首次作答检查判断，用选项解释和术语正文查漏。</dd></div>
+            <div><dt><a href="https://cdst.site/psy-stats/datasets.html" target="_blank" rel="noopener">示例数据</a></dt><dd>横断调查、学习实验、量表题目、班级嵌套、纵向增长、故意脏数据和模拟筛查事件，按研究场景提供教学 CSV。</dd></div>
+            <div><dt><a href="https://cdst.site/psy-stats/symbols.html" target="_blank" rel="noopener">符号速查</a></dt><dd>按中英文、记号或 R 字段查含义，结合出现情境区分同名记号。</dd></div>
+            <div><dt><a href="https://cdst.site/psy-stats/analysis.html" target="_blank" rel="noopener">怎么看数据</a></dt><dd>用真实运行的教学案例把分析设计、字段、输出、诊断、图表和报告衔接起来。</dd></div>
+            <div><dt><a href="https://cdst.site/psy-stats/sources.html" target="_blank" rel="noopener">来源说明</a></dt><dd>查看教材、课程讲义、R 官方文档的用途，以及审核规则与教学数据的边界。</dd></div>
+          </dl>
+        </details>
+      </article>
+
+      <article class="module" id="practice">
+        <h3 class="module-title">让读者先做判断，再看反馈</h3>
+        <div class="workflow"><div class="flow-grid" style="--total:2"><div class="flow-stage" style="--span:1"><h4>先作判断</h4><div class="flow-lanes"><div class="flow-lane"><h5>独立作答</h5><ol class="flow-steps"><li class="flow-node">进入练习</li><li class="flow-node">阅读情境</li><li class="flow-node">选择答案</li><li class="flow-node finish">首次计分</li></ol></div></div></div><div class="flow-stage" style="--span:1"><h4>用反馈复习</h4><div class="flow-lanes"><div class="flow-lane"><h5>解释与迁移</h5><ol class="flow-steps"><li class="flow-node">查看解析</li><li class="flow-node">查看术语</li><li class="flow-node">改选辨析</li><li class="flow-node finish">进入下题</li></ol></div></div></div></div><p class="flow-note">首次判断留下成绩，后续改选用于观察各选项的解释，不覆盖首次得分。</p></div>
+        <figure class="feature-visual">
+          <figcaption>
+            <h4>同一题可以比较两种解释</h4>
+            <p>题目先检验理解；选择之后，再呈现答案理由与该题对应的科普。全站题库保留首次得分，读者可用改选来辨析误区。</p>
+            <div class="quick-links"><a href="https://cdst.site/psy-stats/practice.html" target="_blank" rel="noopener">打开正式站练习 ↗</a></div>
+          </figcaption>
+          <div class="demo" data-choice-group="practice" aria-label="理解检查示意题">
+            <h5>两班均分一样，成绩分散程度也一样吗？</h5>
+            <div class="choices">
+              <button type="button" class="control" aria-pressed="false" data-explain="再看看两组成绩各在什么范围内。均值只说明平均水平。">一定一样</button>
+              <button type="button" class="control" aria-pressed="false" data-explain="正确。均值可以相同，标准差与分布形态仍可能不同。">可能不同</button>
+            </div>
+            <div class="detail-panel" aria-live="polite">选一个判断，查看原因。</div>
+          </div>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="editorial" aria-labelledby="rag-title">
+    <div class="wrap">
+      <p class="eyebrow">编辑阶段 · 教材 RAG</p>
+      <header class="section-head">
+        <h2 id="rag-title">把可核查的教材原文写进建站流程</h2>
+        <p>相关段落里可以只有背景。编辑需要分别找齐定义、操作解释和适用条件，并知道出处、页码和公式应去哪里核对。</p>
+      </header>
+      <article class="module">
+        <h3 class="module-title">本产品怎样用教材 RAG 建站</h3>
+        <div class="workflow"><div class="flow-grid" style="--total:4"><div class="flow-stage" style="--span:1"><h4>开发资料</h4><div class="flow-lanes"><div class="flow-lane"><h5>教材入库</h5><ol class="flow-steps"><li class="flow-node">教材讲义</li><li class="flow-branch"><span class="branch-kind">按需选</span><ul class="branch-arms" style="--arms:2"><li class="branch-node">提取文字</li><li class="branch-node">扫描 OCR</li></ul></li><li class="flow-node">保留页码</li><li class="flow-node finish">构建索引</li></ol></div></div></div><div class="flow-stage" style="--span:2"><h4>围绕建站问题取材</h4><div class="flow-lanes"><div class="flow-lane"><h5>编辑检索</h5><ol class="flow-steps"><li class="flow-node">定义与条件</li><li class="flow-branch"><span class="branch-kind">可并行</span><ul class="branch-arms" style="--arms:2"><li class="branch-node">向量检索</li><li class="branch-node">关键词检索</li></ul></li><li class="flow-node">长短候选</li><li class="flow-node finish">同页回读</li></ol></div><div class="flow-lane"><h5>证据组包</h5><ol class="flow-steps"><li class="flow-node">逐要点核验</li><li class="flow-node">核对摘录</li><li class="flow-node">合并同页</li><li class="flow-node">补公式卡</li><li class="flow-node finish">附原文页码</li></ol></div></div></div><div class="flow-stage" style="--span:1"><h4>网站交付</h4><div class="flow-lanes"><div class="flow-lane"><h5>发布术语页</h5><ol class="flow-steps"><li class="flow-node">组织草稿</li><li class="flow-node">核查教学</li><li class="flow-node">审阅图文</li><li class="flow-node finish">静态发布</li></ol></div></div></div></div><p class="flow-note">教材证据支撑定义、解释与适用条件；公式由已核验的外部证据卡补充。编辑核查后发布静态术语页。</p></div>
+        <div class="band"><strong>MANOVA 的取材任务</strong>　分别准备「比较什么」「为什么叫多元」「推断需要哪些假设」，再把带页码的证据和外部公式卡交给建站模型，供成稿时核查。</div>
+      </article>
+      <article class="module">
+        <h3 class="module-title">直接组包与逐要点核验的比较</h3>
+        <div class="grid3">
+          <article class="card"><h4>优化前</h4><p>混合检索后直接把靠前的长段交给建站模型。正文预算容易被背景与同页重复内容占用，排位靠后的关键限制条件可能缺失。</p></article>
+          <article class="card"><h4>优化后</h4><p>长短块共同给候选，短块定位后回读原页。按要点核对摘录和覆盖，优先交付互补证据，保留可追溯的原文位置。</p></article>
+          <article class="card"><h4>以 MANOVA 为例</h4><p>资料包补齐观测独立、协方差矩阵齐性和因变量多元正态三项经典假设，供编辑说明适用条件。</p></article>
+        </div>
+        <dl class="proofs" aria-label="同题离线复测结果">
+          <div><dt>交付证据能答全的教材问题</dt><dd>11/22 → 15/22</dd></div>
+          <div><dt>合并外部资料的建站要求覆盖</dt><dd>24/29 → 25/29</dd></div>
+          <div><dt>要求均有完整证据的页面</dt><dd>3/8 → 4/8</dd></div>
+        </dl>
+        <p class="flow-note">两种流程使用同一批 8 个术语、同一问题、来源、预算和核验标准。 <a href="https://github.com/GoYAY/psychstats-platform/blob/main/docs/reports/editorial-rag-evaluation.md" target="_blank" rel="noopener">查看完整评测 ↗</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="generate" aria-labelledby="generate-title">
+    <div class="wrap">
+      <p class="eyebrow">测试站 · 自定义读本</p>
+      <header class="section-head">
+        <h2 id="generate-title">用自己手头的文献理解新术语</h2>
+        <p>固定词库很难覆盖前沿概念。研究者从要学的词和手中资料出发，拿到围绕这一术语组织的图文读本、出处和理解题。</p>
+      </header>
+      <div class="workflow"><div class="flow-grid" style="--total:4"><div class="flow-stage" style="--span:2"><h4>明确对象与材料</h4><div class="flow-lanes"><div class="flow-lane"><h5>术语和授权</h5><ol class="flow-steps"><li class="flow-node">输入术语</li><li class="flow-node">确认所指</li><li class="flow-node">指定材料</li><li class="flow-node finish">批准范围</li></ol></div><div class="flow-lane"><h5>材料来源</h5><ol class="flow-steps"><li class="flow-node">确认输入</li><li class="flow-branch"><span class="branch-kind">三选一</span><ul class="branch-arms" style="--arms:3"><li class="branch-node">无文献</li><li class="branch-node">单篇</li><li class="branch-node">多篇</li></ul></li><li class="flow-node">核对来源</li><li class="flow-node finish">取得文献</li></ol></div></div></div><div class="flow-stage" style="--span:2"><h4>组装教学读本</h4><div class="flow-lanes"><div class="flow-lane"><h5>形成证据</h5><ol class="flow-steps"><li class="flow-node">结构预检</li><li class="flow-node">按节阅读</li><li class="flow-node">筛选相关</li><li class="flow-node">核对引文</li><li class="flow-node finish">汇成资料包</li></ol></div><div class="flow-lane"><h5>生成与交付</h5><ol class="flow-steps"><li class="flow-node">编排读本</li><li class="flow-node">结构校验</li><li class="flow-node">渲染图示</li><li class="flow-branch"><span class="branch-kind">二选一</span><ul class="branch-arms" style="--arms:2"><li class="branch-node">直接通过</li><li class="branch-node">修图复验</li></ul></li><li class="flow-node">预览成品</li><li class="flow-branch no-merge"><span class="branch-kind">按需选</span><ul class="branch-arms" style="--arms:2"><li class="branch-node">下载文件</li><li class="branch-node">保存本机</li></ul></li></ol></div></div></div></div><p class="flow-note">无文献流程先补充材料或授权检索，单篇按章节查找，多篇先去重并判断各自用途；三条路线在证据包处汇合。</p></div>
+      <figure class="feature-visual">
+        <figcaption>
+          <h4>按研究任务组织读本内容</h4>
+          <p>优势特质剖面计分法（DTP）的读本从「最像我／最不像我」怎样计分讲起。读者可跳到适用条件，也可以回查标准误与相关系数等前置概念。</p>
+          <div class="quick-links"><a href="https://cdst.site/psy-stats-test/library/index.html#view=generate" target="_blank" rel="noopener">查看内测入口 ↗</a></div>
+        </figcaption>
+        <div class="demo" data-choice-group="reader" aria-label="DTP 读本跳读演示">
+          <ol class="trail" aria-label="读本位置"><li>个人读本</li><li>优势特质剖面计分法</li></ol>
+          <div class="choices">
+            <button type="button" class="control" aria-pressed="true" data-explain="问卷只记录几项「最像我」和「最不像我」的选择，怎样得到每种人格特质的分数？">现实问题</button>
+            <button type="button" class="control" aria-pressed="false" data-explain="先为每种特质建立参照选择模式，再根据被试实际选择与模式的匹配程度计分。">操作定义</button>
+            <button type="button" class="control" aria-pressed="false" data-explain="理解估计精度时查标准误；理解不同计分方法的得分关系时查相关系数。">前置知识</button>
+          </div>
+          <div class="detail-panel" aria-live="polite">问卷只记录几项「最像我」和「最不像我」的选择，怎样得到每种人格特质的分数？</div>
+        </div>
+      </figure>
+      <details class="disclosure">
+        <summary>证据、生成和恢复怎样实现</summary>
+        <dl>
+          <div><dt>输入预检</dt><dd>固定术语身份、核查全文覆盖与章节顺序，仅发送用户为本次任务确认的材料。单篇追踪正文，多篇去重并区分贡献。</dd></div>
+          <div><dt>教学与程序分工</dt><dd>项目 Skill 规定现实问题、操作定义、图示、练习和引用。模型做相关判断与教学编排，程序核验字段、引用位置及图示规格。</dd></div>
+          <div><dt>进度与恢复</dt><dd>用 Python 服务和持久队列追踪流程。解析缺失、字段或渲染问题可按检查点继续，复用已完成阅读和回执。</dd></div>
+        </dl>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="library" aria-labelledby="library-title">
+    <div class="wrap">
+      <p class="eyebrow">测试站 · 个人知识库</p>
+      <header class="section-head">
+        <h2 id="library-title">把一次查阅变成能继续用的知识</h2>
+        <p>拿到读本可以先领取再决定怎么整理。知识库保留原件和修订，画布把术语放回研究框架，导出用于备份或后续阅读。</p>
+      </header>
+      <div class="workflow"><div class="flow-grid" style="--total:3"><div class="flow-stage" style="--span:1"><h4>把成果留存</h4><div class="flow-lanes"><div class="flow-lane"><h5>个人归档</h5><ol class="flow-steps"><li class="flow-node">预览读本</li><li class="flow-node">确认保存</li><li class="flow-node">保留原件</li><li class="flow-node finish">存入修订</li></ol></div></div></div><div class="flow-stage" style="--span:2"><h4>组织知识与带走资料</h4><div class="flow-lanes"><div class="flow-lane"><h5>关系画布</h5><ol class="flow-steps"><li class="flow-node">选择框架</li><li class="flow-node">选中术语</li><li class="flow-node">展开近邻</li><li class="flow-node">编辑关系</li><li class="flow-node finish">撤销修改</li></ol></div><div class="flow-lane"><h5>备份与阅读</h5><ol class="flow-steps"><li class="flow-node">选择导出</li><li class="flow-branch"><span class="branch-kind">按需选</span><ul class="branch-arms" style="--arms:2"><li class="branch-node">完整 ZIP</li><li class="branch-node">Markdown</li></ul></li><li class="flow-node finish">查看文件</li></ol></div></div></div></div><p class="flow-note">组织知识与导出可以分别进行。ZIP 保留完整恢复所需材料，Markdown 方便阅读和接入自己的笔记。</p></div>
+      <figure class="feature-visual">
+        <figcaption>
+          <h4>先看当前术语周围的一步</h4>
+          <p>在总体网络中选中「收敛」，再显示直接关系。读者能沿先修边补极大似然估计，也能沿后续边查看模型拟合和结构方程模型。</p>
+          <div class="quick-links"><a href="https://cdst.site/psy-stats-test/library/index.html#view=network" target="_blank" rel="noopener">查看知识画布 ↗</a></div>
+        </figcaption>
+        <div class="demo" data-choice-group="canvas" aria-label="一跳知识关系演示">
+          <div class="network">
+            <button type="button" class="control origin" aria-pressed="false" data-explain="极大似然估计是本例的前置概念。先弄清算法试图找到什么参数，再理解什么叫停止。">先修 · 极大似然估计</button>
+            <button type="button" class="control center" aria-pressed="true" data-explain="收敛是当前焦点。程序达到停止准则后，还要检查结果是否可接受。">当前术语 · 收敛</button>
+            <button type="button" class="control" aria-pressed="false" data-explain="模型拟合是一个后续主题。算法停止以后，还需要依据模型指标和研究任务判断结果。">模型拟合</button>
+            <button type="button" class="control" aria-pressed="false" data-explain="结构方程模型是可能遇到收敛问题的分析场景，收敛状态需要与估计和模型诊断一起解释。">结构方程模型</button>
+          </div>
+          <div class="detail-panel" aria-live="polite">收敛是当前焦点。程序达到停止准则后，还要检查结果是否可接受。</div>
+        </div>
+      </figure>
+      <details class="disclosure">
+        <summary>归档、框架成员和知识关系的设计细节</summary>
+        <dl>
+          <div><dt>留在本机</dt><dd>浏览器 IndexedDB 保存读本、原件、版本和个人关系。用户可备份、恢复、撤销及管理多标签编辑冲突。</dd></div>
+          <div><dt>按研究问题组织</dt><dd>明确框架的核心与辅助成员。跨框架关系另存两端、方向、解释和依据，可区分文献依据与模型推断。</dd></div>
+          <div><dt>两种导出用途</dt><dd>完整 ZIP 供恢复原件、版本、证据和关系；Markdown 供便携阅读与整理。隔离验证完成 3 个术语、5 份作品、4 份原件的备份恢复。</dd></div>
+        </dl>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="iteration" aria-labelledby="iteration-title">
+    <div class="wrap">
+      <p class="eyebrow">内测 · 迭代证据</p>
+      <header class="section-head"><h2 id="iteration-title">验收要看证据，也要看能不能学懂</h2><p>两个真实案例分别揭示了引用、教学和长任务恢复的问题，推动团队把产品验收标准写到流程里。</p></header>
+      <div class="workflow"><div class="flow-grid" style="--total:3"><div class="flow-stage" style="--span:2"><h4>识别真实任务问题</h4><div class="flow-lanes"><div class="flow-lane"><h5>情境判断测验</h5><ol class="flow-steps"><li class="flow-node">原文定位</li><li class="flow-node">引用核验</li><li class="flow-node">教学审查</li><li class="flow-node finish">改写图示</li></ol></div><div class="flow-lane"><h5>内卷案例</h5><ol class="flow-steps"><li class="flow-node">发现截断</li><li class="flow-node">核对身份</li><li class="flow-node">复用回执</li><li class="flow-node finish">修复下载</li></ol></div></div></div><div class="flow-stage" style="--span:1"><h4>复验交付</h4><div class="flow-lanes"><div class="flow-lane"><h5>项目验收</h5><ol class="flow-steps"><li class="flow-node">输入可靠</li><li class="flow-node">证据可查</li><li class="flow-node">教学清楚</li><li class="flow-node finish">体验确认</li></ol></div></div></div></div><p class="flow-note">两条复盘各自处理故障，再沿共同验收标准检查可领取的成果。</p></div>
+      <div class="grid3">
+        <article class="card"><h4>情境判断测验</h4><p>恢复引用校验后，成品图表仍偏向应用研究数据。我把教学重点拉回具体情境、行动选项、作答和参照评分，再检查桌面与手机布局。</p></article>
+        <article class="card"><h4>内卷的中文文献</h4><p>正文被解析规则截断，另有字段缺失。重看正文覆盖与文件身份后，复用已完成的阅读和回执，最终完成正文、图示与下载交付。</p></article>
+        <article class="card"><h4>我的产品职责</h4><p>我负责识别学习问题、确定需求和验收规则、进行实际内测。Codex 等 AI 工具负责技术定位、实现和回归，CodeBuddy 参与部署与恢复。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="value" aria-labelledby="value-title">
+    <div class="wrap">
+      <p class="eyebrow">商业假设 · 待验证</p>
+      <header class="section-head"><h2 id="value-title">公开学习带来使用，定制交付可能带来付费</h2><p>正在做开题、综述和选型的人有明确的文献、时间和质量要求。按次购买一份可核对、可下载的术语读本，是最直接可测试的设想。</p></header>
+      <div class="grid3">
+        <article class="card"><h4>免费学习价值</h4><p>查词、补前置、看例子、跑示例和做题，让用户先解决一次学习问题。</p></article>
+        <article class="card"><h4>按次交付价值</h4><p>围绕用户自己的材料组织说明，保留引用、图解和读本。购买意愿以真实任务中是否愿意下单来判断。</p></article>
+        <article class="card"><h4>评估供给成本</h4><p>两次真实样本模型调用 55 → 35 次，按同一空闲单价估算模型费下降 45.8%。后续按合格交付分摊失败、返工、人工和基础设施。</p></article>
+      </div>
+      <p class="band"><strong>验证方式</strong>　记录初读、核引用和二次整理耗时，跟踪验收、保存与实际购买，同时用合格交付成本约束定价。</p>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <h2>报告与产品入口</h2>
+    <ul>
+      <li><a href="https://github.com/GoYAY/psychstats-platform/tree/main/docs/reports" target="_blank" rel="noopener">完整设计与迭代报告 ↗</a></li>
+      <li><a href="https://cdst.site/psy-stats/" target="_blank" rel="noopener">正式站 ↗</a></li>
+      <li><a href="https://cdst.site/psy-stats-test/" target="_blank" rel="noopener">测试站 ↗</a></li>
+      <li><a href="#iteration">内测复盘 ↑</a></li>
+      <li><a href="#main">回到顶部 ↑</a></li>
+    </ul>
+  </div>
+</footer>
+<script>
+const topicData = [["心理统计基础", 30, "数据、样本与分布", "变量与测量尺度 · 描述统计 · 集中趋势"], ["效应量与假设检验", 13, "估计精度、差异大小与检验力", "置信区间 · p 值 · 效应量"], ["差异检验与方差分析", 25, "根据设计、组数和结果尺度选比较方法", "t 检验 · 一元方差分析 · 计划对比"], ["回归", 25, "描述关系、预测结果、解释系数与残差", "线性回归 · 残差 · Logistic 回归"], ["数据准备", 17, "把原始记录整理成可分析数据", "反向计分 · 缺失数据 · 异常值"], ["分类与聚类", 7, "区分已知类别或探索样本结构", "判别分析 · 欧氏距离 · K 均值聚类"], ["因素分析", 26, "认识量表结构、测量误差与潜在维度", "多分相关 · 探索性因素分析 · 验证性因素分析"], ["结构方程", 8, "理解测量模型与变量之间的结构关系", "潜变量 · 路径系数 · 测量模型"], ["中介与调节", 14, "解释作用过程、边界条件和条件效应", "中介变量 · 间接效应 · 简单斜率检验"], ["多层与纵向模型", 14, "处理层级、重复测量和发展变化", "嵌套数据 · 随机效应 · 时间编码"]];
+const topicChoice = document.querySelector('#topic-choice');
+topicChoice.addEventListener('change', () => {
+  const [title, count, task, examples] = topicData[Number(topicChoice.value)];
+  document.querySelector('#topic-count').textContent = title + ' · ' + count + ' 个术语';
+  document.querySelector('#topic-task').textContent = task;
+  document.querySelector('#topic-examples').textContent = examples;
+});
+
+for (const demo of document.querySelectorAll('[data-choice-group]')) {
+  const buttons = Array.from(demo.querySelectorAll('button[data-explain]'));
+  const detail = demo.querySelector('.detail-panel');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      detail.textContent = button.dataset.explain;
+    });
+  }
+}
+
+const formula = document.querySelector('#formula-demo');
+const symbols = Array.from(formula.querySelectorAll('button[data-symbol]'));
+const formulaDetail = formula.querySelector('#formula-detail');
+const fixed = new Set(['within']);
+const meanings = {
+  between: '组间均方：分子，概括各组平均水平之间的变异。',
+  within: '组内均方：分母，概括各组内部观测值的波动。'
+};
+function updateFormula(transient) {
+  for (const button of symbols) {
+    button.setAttribute('aria-pressed', String(fixed.has(button.dataset.symbol)));
+    button.classList.toggle('is-preview', transient === button.dataset.symbol);
+  }
+  const ids = new Set(fixed);
+  if (transient) ids.add(transient);
+  formulaDetail.textContent = ids.size ? Array.from(ids, id => meanings[id]).join(' ') : '点选分子或分母，查看这部分表示什么。';
+}
+for (const button of symbols) {
+  const id = button.dataset.symbol;
+  button.addEventListener('click', () => {
+    if (fixed.has(id)) fixed.delete(id); else fixed.add(id);
+    updateFormula();
+  });
+  button.addEventListener('pointerenter', () => updateFormula(id));
+  button.addEventListener('pointerleave', () => updateFormula());
+  button.addEventListener('focus', () => updateFormula(id));
+  button.addEventListener('blur', () => updateFormula());
+}
+formula.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    fixed.clear();
+    updateFormula();
+  }
+});
+</script>
+</body>
+</html>
